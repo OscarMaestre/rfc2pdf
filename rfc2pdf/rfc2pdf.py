@@ -9,9 +9,9 @@ class PDF_RFC(object):
     def __init__(self, rfc_textual_format_filename, pdf_output_filename, ttf_file, side_margins, top_margin, generate_bookmarks) -> None:
         self._pdf_object=FPDF("P", "mm", "A4")
 
-        self.re_section_name=re.compile("^[1-9]\.")
-        self.re_subsection_name=re.compile("^[1-9]\.[1-9].")
-        self.re_subsubsection_name=re.compile("^[1-9]\.[1-9].[1-9]\.")
+        self.re_section_name=re.compile(r"^[1-9]\.")
+        self.re_subsection_name=re.compile(r"^[1-9]\.[1-9].")
+        self.re_subsubsection_name=re.compile(r"^[1-9]\.[1-9].[1-9]\.")
 
         self._pdf_object.add_font("UserDefinedMonospacedFont", "", ttf_file)
         self._pdf_object.set_font('UserDefinedMonospacedFont', '', 12)
